@@ -15,14 +15,14 @@ func (s *Streams) streamReadFn(ctx context.Context, mod api.Module, stream_handl
 
 	//	data, err := types.ResponseBody()
 	if err != nil {
-		log.Fatalf(err.Error())
+		log.Fatal(err)
 	}
 
 	data := rawData[0:n]
 	ptr_len := uint32(len(data))
 	ptr, err := common.Malloc(ctx, mod, ptr_len)
 	if err != nil {
-		log.Fatalf(err.Error())
+		log.Fatal(err)
 	}
 	mod.Memory().Write(ptr, data)
 

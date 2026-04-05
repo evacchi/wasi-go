@@ -81,7 +81,7 @@ func (f *FieldsCollection) newFieldsFn(_ context.Context, mod api.Module, ptr, l
 func allocateWriteString(ctx context.Context, m api.Module, s string) uint32 {
 	ptr, err := common.Malloc(ctx, m, uint32(len(s)))
 	if err != nil {
-		log.Fatalf(err.Error())
+		log.Fatal(err)
 	}
 	m.Memory().Write(ptr, []byte(s))
 	return ptr
@@ -96,7 +96,7 @@ func (f *FieldsCollection) fieldsEntriesFn(ctx context.Context, mod api.Module, 
 	// 8 bytes per string/string
 	ptr, err := common.Malloc(ctx, mod, l*16)
 	if err != nil {
-		log.Fatalf(err.Error())
+		log.Fatal(err)
 	}
 
 	le := binary.LittleEndian
