@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/spf13/afero"
 	"github.com/stealthrocket/wasi-go"
 	"github.com/stealthrocket/wasi-go/imports/wasi_snapshot_preview1"
 	"github.com/tetratelabs/wazero"
@@ -42,6 +43,7 @@ type Builder struct {
 	errors             []error
 	maxOpenFiles       int
 	maxOpenDirs        int
+	fs                 afero.Fs
 }
 
 // NewBuilder creates a Builder.
@@ -231,5 +233,12 @@ func (b *Builder) WithMaxOpenFiles(n int) *Builder {
 // be opened by the guest module.
 func (b *Builder) WithMaxOpenDirs(n int) *Builder {
 	b.maxOpenDirs = n
+	return b
+}
+
+// WithFS sets an afero.Fs to use for filesystem operations instead of
+// direct OS syscalls. When set, directory preopens will use this filesystem.
+func (b *Builder) WithFS(fs afero.Fs) *Builder {
+	b.fs = fs
 	return b
 }
